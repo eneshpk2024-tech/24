@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe Script', cursive;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  .page {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  /* PAGE 1 */
+  #page1 {
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    background: #ff7aa2;
+    color: white;
+  }
+
+  /* PAGE 2 */
+  #page2 {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #4a0033;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    color: pink;
+    font-size: 18px;
+    animation: fall linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-10%); }
+    to { transform: translateY(110vh); }
+  }
+
+  /* PAGE 3 */
+  #page3 {
+    background: black;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+  }
+
+  #ribbon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    display: none;
+  }
+
+  #p3text {
+    position: absolute;
+    bottom: 30px;
+    text-align: center;
+    width: 100%;
+    display: none;
+  }
+
+  /* PAGE 4 */
+  #page4 {
+    background: white;
+  }
+
+  #drawText {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    color: #777;
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  /* PAGE 5 */
+  #page5 {
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    color: #4a0033;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h2>Is it Dhikshika?</h2>
+  <button onclick="goPage2()">Yes</button>
+  <button onclick="alert('Madam neenga tha nu therium ennaku')">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="hearts" id="hearts"></div>
+  <h1>MADAM ORU GOOD NEWS</h1>
+  <p id="p2line1" style="display:none; margin-top:20px;">
+    oru valiya unga moon 🌕 ku suthi vara oru world 🌍 kedachitaga
+  </p>
+  <p id="p2line2" style="display:none; margin-top:15px;">
+    Ungaluku tha na avagala first katanum nu nenaikura... So please scroll
+  </p>
+  <button id="p2btn" style="display:none; margin-top:25px;" onclick="goPage3()">Mm</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div id="ribbon">🎀</div>
+  <div id="p3text">Paathathu pothum .. aprm en mela kannu patudum</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <canvas id="canvas"></canvas>
+  <div id="drawText">Draw a heart ❤️</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div>
+    <h1>Every line you draw…</h1>
+    <p style="margin-top:15px;">
+      is one more reason why this journey matters to me 💕
+    </p>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  window.onload = () => {
+    showPage('page1');
+  };
+
+  function goPage2() {
+    showPage('page2');
+
+    for (let i = 0; i < 30; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerHTML = '❤';
+      h.style.left = Math.random() * 100 + '%';
+      h.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.getElementById('hearts').appendChild(h);
+    }
+
+    setTimeout(() => document.getElementById('p2line1').style.display = 'block', 5000);
+    setTimeout(() => document.getElementById('p2line2').style.display = 'block', 8000);
+    setTimeout(() => document.getElementById('p2btn').style.display = 'block', 10000);
+  }
+
+  function goPage3() {
+    showPage('page3');
+    setTimeout(() => {
+      document.getElementById('ribbon').style.display = 'block';
+      document.getElementById('p3text').style.display = 'block';
+      document.getElementById('page3').onclick = () => showPage('page4');
+    }, 5000);
+  }
+
+  // PAGE 4 DRAWING
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let points = 0;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.onresize = resize;
+
+  canvas.addEventListener('pointerdown', () => drawing = true);
+  canvas.addEventListener('pointerup', () => {
+    drawing = false;
+    if (points > 60) showPage('page5');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    ctx.fillStyle = '#ff5f9e';
+    ctx.beginPath();
+    ctx.arc(e.clientX, e.clientY, 4, 0, Math.PI * 2);
+    ctx.fill();
+    points++;
+  });
+</script>
+
+</body>
+</html>
